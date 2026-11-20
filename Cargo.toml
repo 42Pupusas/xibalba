@@ -36,15 +36,14 @@ resolver = "3"
 # newest dependency versions. `msrv.rs` fails when a manifest or CI drifts
 # from this.
 [workspace.package]
-rust-version = "1.99"
+rust-version = "1.100"
 edition = "2024"
 
 [workspace.dependencies]
 xibalba-proto = { path = "xibalba-proto", version = "0.4.0" }
 xibalba-client = { path = "xibalba-client", version = "0.5.0" }
 xibalba-iouring = { path = "xibalba-iouring", version = "0.1.0" }
-xibalba-fuzz = { path = "xibalba-fuzz", version = "0.1.0" }
-quetzalcoatl = "0.15.0"
+quetzalcoatl = "0.16.0"
 ququmatz = "0.17.0"
 
 [workspace.lints.rust]

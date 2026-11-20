@@ -438,7 +438,7 @@ mod tests {
             (UrlError::InvalidPort, "invalid port number"),
         ];
         for (err, expected) in cases {
-            assert_eq!(display(err.clone()), expected);
+            assert_eq!(display(err), expected);
         }
         assert_eq!(
             display(UrlError::InvalidByte(7)),

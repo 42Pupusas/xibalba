@@ -694,9 +694,9 @@ dependencies = [
 
 [[package]]
 name = "quetzalcoatl"
-version = "0.15.2"
+version = "0.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "81eea00c7a8c79f8ef98c0a60f924b4b1c7cb846a30936c64c706fb972574ab7"
+checksum = "263b5f7a3845c55fd6c21329daa7bd3a5bb6654472d6db03c5d2f2c1d360af88"
 dependencies = [
  "loom",
 ]

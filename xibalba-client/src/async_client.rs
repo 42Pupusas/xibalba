@@ -16,10 +16,10 @@
 //!
 //! # Topology
 //!
-//! - `mpsc::RingBuffer<Control>`: caller → reader. Carries new requests
+//! - `mpsc::SplitRing<Control>`: caller → reader. Carries new requests
 //!   and cancel signals; owned on the reader side by the internal
 //!   `ControlQueue`.
-//! - `spsc::RingBuffer<Chunk>`: per-request, reader → caller. The
+//! - `spsc::SplitRing<Chunk>`: per-request, reader → caller. The
 //!   reader pushes a single [`Chunk::Head`] first, then zero or more
 //!   [`Chunk::Body`] chunks, then exactly one terminator:
 //!   [`Chunk::Eof`] (clean end), [`Chunk::Error`] (read failure), or
@@ -265,7 +265,7 @@ impl<const MAX_HEAD_SIZE: usize> AsyncClient<MAX_HEAD_SIZE> {
         let client = Client::<C, MAX_HEAD_SIZE>::connect(url, tls_config, config)?;
 
         let (control_tx, control_rx) =
-            mpsc::RingBuffer::<Control>::new(Capacity::at_least(CONTROL_RING_CAP)).split();
+            mpsc::SplitRing::<Control>::new(Capacity::at_least(CONTROL_RING_CAP)).split();
 
         let shutting_down = Arc::new(AtomicBool::new(false));
         let cancel_any = Arc::new(AtomicBool::new(false));
@@ -329,7 +329,7 @@ impl<const MAX_HEAD_SIZE: usize> AsyncClient<MAX_HEAD_SIZE> {
         let permit = Admission::try_admit(&self.admission)
             .ok_or(Error::Connection(ConnectionError::TooManyRequests))?;
         let (chunk_tx, chunk_rx) =
-            spsc::RingBuffer::<Chunk>::new(Capacity::at_least(CHUNK_RING_CAP)).split();
+            spsc::SplitRing::<Chunk>::new(Capacity::at_least(CHUNK_RING_CAP)).split();
         let ticket = self.next_ticket.fetch_add(1, Ordering::Relaxed);
         let started = Arc::new(AtomicBool::new(false));
         let cancelled = Arc::new(AtomicBool::new(false));

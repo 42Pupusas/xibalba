@@ -26,10 +26,10 @@ use std::thread::JoinHandle;
 
 use quetzalcoatl::capacity::Capacity;
 use quetzalcoatl::mpsc::{
-    self, Consumer as MpscConsumer, Producer as MpscProducer, RingBuffer as MpscRingBuffer,
+    self, Consumer as MpscConsumer, Producer as MpscProducer, SplitRing as MpscSplitRing,
 };
 use quetzalcoatl::spmc::{
-    Consumer as SpmcConsumer, Producer as SpmcProducer, RingBuffer as SpmcRingBuffer,
+    Consumer as SpmcConsumer, Producer as SpmcProducer, SplitRing as SpmcSplitRing,
 };
 use ququmatz::owned::{
     Event, OwnedCompleter, OwnedSubmitter, Pending, Prepared, Receipt, StableBuffer,
@@ -495,10 +495,10 @@ impl<const RING: u32, const BUFS: u32, const BUF_SIZE: u32, const MAX_REQ: usize
         })?;
 
         let (response_tx, response_rx) =
-            SpmcRingBuffer::<ConnResult>::new(Capacity::exact(128)).split();
-        let (rearm_tx, rearm_rx) = MpscRingBuffer::<RearmMsg>::new(Capacity::exact(32)).split();
+            SpmcSplitRing::<ConnResult>::new(Capacity::exact(128)).split();
+        let (rearm_tx, rearm_rx) = MpscSplitRing::<RearmMsg>::new(Capacity::exact(32)).split();
         let (ticket_tx, ticket_rx) =
-            MpscRingBuffer::<SendTicket>::new(Capacity::exact(RING as usize)).split();
+            MpscSplitRing::<SendTicket>::new(Capacity::exact(RING as usize)).split();
 
         let pbuf = BufferConsumer::new(pbuf);
         let complete_thread = std::thread::spawn(move || {

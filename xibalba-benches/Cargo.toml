@@ -16,13 +16,13 @@ dhat-heap = ["dep:dhat"]
 xibalba-proto = { workspace = true }
 xibalba-client = { workspace = true }
 xibalba-iouring = { workspace = true }
-divan = "0.1"
 dhat = { version = "0.3", optional = true }
 
 # Comparison-only dependencies for examples/*.rs. Kept as dev-dependencies
 # so a normal build of this package (and anything depending on it) never
 # pulls in a competing crate — only `cargo run --example ...` does.
 [dev-dependencies]
+divan = "0.1"
 httparse = "1"
 http = "1"
 url = "2"
