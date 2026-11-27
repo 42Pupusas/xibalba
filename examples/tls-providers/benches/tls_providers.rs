@@ -166,7 +166,7 @@ fn do_request(stream: &mut StreamOwned<ClientConnection, TcpStream>) -> io::Resu
             body_len = v.trim().parse().ok();
         }
     }
-    let mut body = body_len.map(|n| vec![0u8; n]).unwrap_or_default();
+    let mut body = body_len.map_or_default(|n| vec![0u8; n]);
     if !body.is_empty() {
         rd.read_exact(&mut body)?;
     }
